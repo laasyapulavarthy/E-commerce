@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopEase</title>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<link rel="stylesheet" href="e.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">
+    <i class="ti ti-shopping-bag"></i>
+    ShopEase
+  </div>
+
+  <div class="nav-links">
+    <button onclick="showPage('home')" class="active" id="nav-home">Home</button>
+    <button onclick="showPage('shop')" id="nav-shop">Shop</button>
+    <button onclick="showPage('orders')" id="nav-orders">Orders</button>
+    <button onclick="showPage('profile')" id="nav-profile">Profile</button>
+
+    <button class="cart-btn" onclick="showPage('cart')">
+      <i class="ti ti-shopping-cart"></i>
+      Cart
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </div>
+</nav>
+
+<div id="page-home" class="page active">
+
+  <div class="hero">
+    <div style="font-size:48px;margin-bottom:12px">🛍️</div>
+    <h1>Welcome to ShopEase</h1>
+    <p>Discover amazing products at great prices. Fast delivery, easy returns.</p>
+    <button class="hero-btn" onclick="showPage('shop')">Shop Now</button>
+  </div>
+
+  <p class="section-title">Featured Products</p>
+
+  <div class="products-grid" id="featured-grid"></div>
+
+</div>
+
+<div id="page-shop" class="page">
+
+  <input
+    class="search-bar"
+    type="text"
+    placeholder="Search products..."
+    id="search-input"
+    oninput="filterProducts()"
+  >
+
+  <div class="category-tabs" id="cat-tabs"></div>
+
+  <p class="section-title">All Products</p>
+
+  <div class="products-grid" id="shop-grid"></div>
+
+</div>
+
+<div id="page-cart" class="page">
+
+  <p class="section-title">Your Cart</p>
+
+  <div id="cart-items-container"></div>
+
+</div>
+
+<div id="page-orders" class="page">
+
+  <p class="section-title">My Orders</p>
+
+  <div id="orders-container"></div>
+
+</div>
+
+<div id="page-profile" class="page">
+
+  <div class="section-card">
+
+    <div class="profile-row">
+
+      <div class="user-avatar" id="avatar-initials">?</div>
+
+      <div>
+        <p style="font-size:16px;font-weight:500" id="profile-name">
+          Guest User
+        </p>
+
+        <p style="font-size:13px;color:#777" id="profile-email">
+          Not logged in
+        </p>
+      </div>
+
+    </div>
+
+    <button
+      class="submit-btn"
+      onclick="openAuthModal()"
+      id="auth-action-btn"
+    >
+      Login / Register
+    </button>
+
+  </div>
+
+  <div
+    class="section-card"
+    id="profile-details"
+    style="display:none"
+  >
+
+    <p class="section-title">Account Details</p>
+
+    <div class="form-group">
+      <label class="form-label">Full Name</label>
+      <input class="form-input" id="edit-name" type="text">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Email</label>
+      <input class="form-input" id="edit-email" type="email">
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Phone</label>
+      <input
+        class="form-input"
+        id="edit-phone"
+        type="text"
+        placeholder="+91 9876543210"
+      >
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Address</label>
+      <input
+        class="form-input"
+        id="edit-address"
+        type="text"
+        placeholder="Your address"
+      >
+    </div>
+
+    <button class="submit-btn" onclick="saveProfile()">
+      Save Changes
+    </button>
+
+    <span id="profile-save-msg"></span>
+
+  </div>
+
+</div>
+<div class="modal-overlay" id="auth-modal">
+
+  <div class="modal">
+
+    <h2 id="modal-title">Login</h2>
+
+    <div class="tab-toggle">
+      <button class="active" onclick="switchTab('login')">
+        Login
+      </button>
+
+      <button onclick="switchTab('register')">
+        Register
+      </button>
+    </div>
+
+    <div id="tab-login">
+
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input
+          class="form-input"
+          id="login-email"
+          type="email"
+          placeholder="you@email.com"
+        >
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input
+          class="form-input"
+          id="login-pass"
+          type="password"
+          placeholder="••••••••"
+        >
+      </div>
+
+      <div
+        id="login-error"
+        class="alert alert-error"
+        style="display:none"
+      ></div>
+
+      <button class="modal-btn" onclick="doLogin()">
+        Login
+      </button>
+
+    </div>
+
+    <div id="tab-register" style="display:none">
+
+      <div class="form-group">
+        <label class="form-label">Full Name</label>
+        <input
+          class="form-input"
+          id="reg-name"
+          type="text"
+          placeholder="John Doe"
+        >
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input
+          class="form-input"
+          id="reg-email"
+          type="email"
+          placeholder="you@email.com"
+        >
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <input
+          class="form-input"
+          id="reg-pass"
+          type="password"
+          placeholder="••••••••"
+        >
+      </div>
+
+      <div
+        id="reg-error"
+        class="alert alert-error"
+        style="display:none"
+      ></div>
+
+      <button class="modal-btn" onclick="doRegister()">
+        Create Account
+      </button>
+
+    </div>
+
+    <button
+      onclick="closeModal()"
+      style="width:100%;background:none;border:none;margin-top:10px"
+    >
+      Cancel
+    </button>
+
+  </div>
+
+</div>
+
+<div class="modal-overlay" id="success-modal">
+
+  <div class="modal" style="text-align:center">
+
+    <div style="font-size:52px;margin-bottom:12px">
+      ✅
+    </div>
+
+    <h2>Order Placed!</h2>
+
+    <p style="margin:12px 0 20px">
+      Your order has been placed successfully.
+      Track it in Orders.
+    </p>
+
+    <button
+      class="modal-btn"
+      onclick="
+      document.getElementById('success-modal')
+      .classList.remove('open');
+      showPage('orders');
+      "
+    >
+      View Orders
+    </button>
+
+  </div>
+
+</div>
+
+<script src="e.js"></script>
+
+</body>
+</html>
